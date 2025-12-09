@@ -79,7 +79,7 @@ export function ImageBox() {
               ) : (
                 <div className="flex flex-col gap-2 p-4 justify-center items-center">
                     <CloudUploadOutlinedIcon className="text-3xl" /> {/* Larger icon */}
-                    <span className="text-center">Upload Plant Image Here</span>
+                    <span className="text-center">Upload Rice Plant Image Here</span>
                   </div>
               )}
               <input
