@@ -65,7 +65,7 @@ export default function Result({ data }: ResultProps) {
           ) : (
             <>
               <p className="text-center text-3xl md:text-4xl">
-                Rice Plant is{"  "}
+                Plant is{"  "}
                 <span className="font-bold">
                   {prediction.is_healthy.binary ? (
                     <span className="gradient-text">Healthy</span>
@@ -77,14 +77,14 @@ export default function Result({ data }: ResultProps) {
               {/* If the plant is healthy display a motivated message :) */}
               {prediction.is_healthy.binary && (
                 <p className="text-center mt-4 text-lg">
-                  Your rice plant looks healthy! Keep up the good work.
+                  Your plant looks healthy! Keep up the good work.
                 </p>
               )}
               {/* If the plant is unhealthy then only display the diseases */}
               {!prediction.is_healthy.binary && (
                 <div>
                   <p className="text-center text-lg md:text-2xl mt-8">
-                    Potential Rice Diseases
+                    Detected Issues
                   </p>
                   <div
                     className={`${
@@ -102,25 +102,6 @@ export default function Result({ data }: ResultProps) {
                               {disease.name}:{" "}
                               {(disease.probability * 100).toPrecision(7)}%
                             </p>
-                          </div>
-                          <p className="my-2">Rice Plants with {disease.name}</p>
-                          <div className="flex gap-2">
-                            {disease.similar_images.map((image) => (
-                              <div key={image.id}>
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
-                                  src={image.url}
-                                  alt={image.citation}
-                                  className="rounded-md"
-                                />
-                                <p className="my-4">
-                                  Similarity:{" "}
-                                  <span className="font-bold">
-                                    {(image.similarity * 100).toPrecision(4)}%
-                                  </span>
-                                </p>
-                              </div>
-                            ))}
                           </div>
                         </div>
                         <div className="flex flex-col gap-4">
@@ -159,6 +140,9 @@ export default function Result({ data }: ResultProps) {
                       </div>
                     ))}
                   </div>
+                  <p className="text-center text-sm text-gray-500 mt-8 italic">
+                    Note: This tool is optimized for Rice plants. Results for other plant types may be generic or inaccurate.
+                  </p>
                 </div>
               )}
             </>
