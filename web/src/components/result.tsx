@@ -12,17 +12,32 @@ export default function Result({ data }: ResultProps) {
   const prediction = data.result
 
   // Filter for Rice-related suggestions
-  // We check if the classification contains "Oryza" (Rice genus) or if the name/description mentions "rice".
+  // Logic: 
+  // 1. Include if explicitly "Rice" or "Oryza".
+  // 2. Exclude if explicitly for another specific crop (Tomato, Potato, Pepper, etc.) in the Name.
+  // 3. Include generic diseases (Fungi, Rust, etc.) that pass the exclusion check.
   const riceSuggestions = prediction.disease.suggestions.filter((disease) => {
     const taxonomy = disease.details.classification || []
     const name = disease.name.toLowerCase()
     const desc = disease.details.description.toLowerCase()
 
-    return (
+    // 1. Positive Match
+    const isRiceEncoded = 
       taxonomy.some((t) => t.toLowerCase().includes("oryza")) ||
       name.includes("rice") ||
       desc.includes("rice")
-    )
+
+    if (isRiceEncoded) return true;
+
+    // 2. Negative Match (Explicitly other crops)
+    // We mainly check the Name for specific crop diseases (e.g., "Tomato Early Blight")
+    const otherCrops = ["tomato", "potato", "pepper", "cherry", "corn", "wheat", "maize", "soybean", "apple", "grape", "citrus", "rose"]
+    const isExplicitlyOther = otherCrops.some(crop => name.includes(crop));
+
+    if (isExplicitlyOther) return false;
+
+    // 3. Default to Keep (Generic diseases like "Fungi", "Rust", "Leaf Spot")
+    return true;
   })
 
   // If the plant is unhealthy, we check if we found any rice-specific diseases.
